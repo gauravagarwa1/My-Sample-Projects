@@ -12,7 +12,9 @@ The `Face_recognisation/` directory contains several iterations of webcam-based 
 - **Face recognition attendance:** Uses OpenCV and the `face_recognition` package to capture training photos, compare face encodings, and write attendance rows to dated CSV files.
 - **Training and local data:** The attendance prototype stores training images and name/roll-number metadata in local folders and JSON files.
 
-These are learning prototypes, not production identity or attendance systems. Face images and attendance records are sensitive personal data. Use only with informed consent, keep real images/roll numbers/logs out of public repositories, and do not rely on face matching as the sole basis for consequential decisions.
+These are learning prototypes, not production identity or attendance systems. Face images and attendance records are sensitive personal data. Use only with informed consent, and do not rely on face matching as the sole basis for consequential decisions.
+
+**Existing-data review:** Some sample face photos or attendance files may already be tracked in this repository. The `.gitignore` rules only prevent future untracked local data from being added; they do not remove existing tracked files or erase them from Git history. Review those files and remove or anonymize any real biometric images, names, roll numbers, or attendance records before keeping the repository public.
 
 To run the final attendance experiment locally (from the project folder):
 
