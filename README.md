@@ -1,0 +1,54 @@
+# My Sample Projects
+
+A collection of early programming and computer-vision exercises. The repository currently groups work into two areas.
+
+## Projects
+
+### Face recognition and attendance
+
+The `Face_recognisation/` directory contains several iterations of webcam-based face detection and attendance experiments:
+
+- **Face detection:** OpenCV Haar-cascade detection using `cv2.CascadeClassifier`.
+- **Face recognition attendance:** Uses OpenCV and the `face_recognition` package to capture training photos, compare face encodings, and write attendance rows to dated CSV files.
+- **Training and local data:** The attendance prototype stores training images and name/roll-number metadata in local folders and JSON files.
+
+These are learning prototypes, not production identity or attendance systems. Face images and attendance records are sensitive personal data. Use only with informed consent, keep real images/roll numbers/logs out of public repositories, and do not rely on face matching as the sole basis for consequential decisions.
+
+To run the final attendance experiment locally (from the project folder):
+
+```bash
+cd "Face_recognisation/final"
+python -m pip install opencv-python face-recognition
+python main.py
+```
+
+The application requires a working webcam and a compatible installation of the native dependencies used by `face_recognition`.
+
+### Amazon-style storefront page clone
+
+The `Web_clone/` directory contains a static storefront layout exercise built with HTML and CSS. It uses local image assets and Font Awesome from a CDN.
+
+Open `Web_clone/amazon.html` in a browser to view the page. It is a front-end practice clone only; it is not affiliated with Amazon and does not implement shopping, payments, accounts, or a live product catalogue.
+
+## Repository layout
+
+```text
+.
+├── Face_recognisation/
+│   ├── face detect only/
+│   ├── face  recongition manual/
+│   ├── final/
+│   └── final - Copy/
+└── Web_clone/
+    ├── amazon.html
+    ├── style.css
+    └── local image assets
+```
+
+## Screenshots
+
+No verified browser screenshot assets are committed in this repository. Add genuine captures from the actual local pages and webcam workflow only when they can be safely produced without showing personal biometric data.
+
+## Repository
+
+[Browse the source code](https://github.com/gauravagarwa1/My-Sample-Projects)
