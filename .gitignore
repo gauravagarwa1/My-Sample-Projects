@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local face-recognition training and attendance data
+Face_recognisation/**/training_data/
+Face_recognisation/**/user_data.json
+Face_recognisation/**/*.csv
+
+# Local configuration
+.env
+.env.*
+!.env.example
