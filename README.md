@@ -47,9 +47,11 @@ Open `Web_clone/amazon.html` in a browser to view the page. It is a front-end pr
     └── local image assets
 ```
 
-## Screenshots
+## Browser screenshot
 
-No verified browser screenshot assets are committed in this repository. Add genuine captures from the actual local pages and webcam workflow only when they can be safely produced without showing personal biometric data.
+The following capture was rendered from the repository's actual `Web_clone/amazon.html` page in Chromium. No biometric sample images or attendance records are used in the screenshot gallery.
+
+![Amazon-style static storefront clone](docs/screenshots/01-amazon-style-storefront.png)
 
 ## Repository
 
