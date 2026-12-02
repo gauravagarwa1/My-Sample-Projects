@@ -1,0 +1,47 @@
+name: Capture sample project screenshots
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/screenshots/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the actual static project
+        run: |
+          python3 -m http.server 4173 --directory "Web_clone" > /tmp/static-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/amazon.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/static-server.log
+          exit 1
+      - name: Capture browser screenshot
+        run: node scripts/capture-screenshots.mjs
+      - name: Commit screenshot files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add real sample project screenshot"
+            git push
+          fi
